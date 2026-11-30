@@ -179,7 +179,7 @@ li button {
 
 .admin-page {
     width: 100%;
-    max-width: 1000px;
+    max-width: 1150px;
     padding: 0 16px 40px;
 }
 
@@ -215,6 +215,25 @@ li button {
     border: 1px solid #e5d9cf;
     text-align: left;
     vertical-align: top;
+    white-space: normal;
+    overflow-wrap: break-word;
+}
+
+/* Colunas: Nome | Email | Pedido | Ações */
+.admin-table th:nth-child(1),
+.admin-table td:nth-child(1) {
+    min-width: 120px;
+}
+
+.admin-table th:nth-child(2),
+.admin-table td:nth-child(2) {
+    min-width: 220px;
+}
+
+/* Só o texto do pedido quebra no meio da palavra, para não esmagar as outras colunas */
+.admin-table td:nth-child(3) {
+    min-width: 220px;
+    overflow-wrap: anywhere;
 }
 
 .admin-table th {
@@ -227,7 +246,10 @@ li button {
 }
 
 .admin-actions {
-    min-width: 150px;
+    min-width: 270px;
+    white-space: nowrap;
+    overflow-wrap: normal;
+    word-break: normal;
 }
 
 .login-form {
@@ -324,5 +346,10 @@ li button {
     .admin-toolbar button,
     .admin-actions button {
         margin: 6px 0 0;
+    }
+
+    .admin-actions {
+        min-width: 150px;
+        white-space: normal;
     }
 }
