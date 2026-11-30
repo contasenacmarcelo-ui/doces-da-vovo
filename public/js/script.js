@@ -56,5 +56,5 @@ function exibirMensagem(texto, tipo) {
     setTimeout(() => {
         mensagem.textContent = ""
         mensagem.removeAttribute("data-tipo")
-    }, 6000)
+    }, 4000)
 }

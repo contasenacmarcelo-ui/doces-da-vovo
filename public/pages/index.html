@@ -9,30 +9,75 @@
     <link rel="icon" type="image/png" sizes="48x48" href="../favicons/favicon-48.png">
 
     <!-- Apple -->
-    <link rel="apple-touch-icon" sizes="180x180" href="../favicons/apple-touch-icon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../css/style.css">
     <title>Doces da Vovó</title>
 </head>
-
 <body>
-    <nav id="header">
+    <header id="header">
         <h1>Doces da Vovó</h1>
-        <img id="img" src="/assets/Vovó Acolhedora em Tons Quentes.png" alt="">
+        <img
+            id="img"
+            src="/assets/Vovó Acolhedora em Tons Quentes.png"
+            alt="Ilustração da Doces da Vovó"
+        >
+    </header>
 
-    </nav>
-    <form id="formulario">
-        <label for="nome">nome</label>
-        <input placeholder="Digite seu nome:" type="text" name="nome" id="nome">
-        <label for="email">email</label>
-        <input placeholder="Digite seu email:" type="text" name="email" id="email">
-        <label for="pedido">pedido</label>
-        <textarea placeholder="Digite seu pedido:" name="pedido" id="pedido"></textarea>
-        <button type="submit" id="btn">Enviar</button>
-    </form>
-    <hr>
-    <p id="exibirMensagem"></p>
+    <main>
+        <section class="apresentacao">
+            <h2>Um docinho feito com carinho!</h2>
+            <p>
+                Tem coisa melhor que um doce caseiro?
+                Faça sua encomenda e deixe o seu dia mais gostoso!
+            </p>
+        </section>
+
+        <section class="pedido-section">
+            <h2>Faça sua encomenda</h2>
+            <p>Preencha os campos abaixo para enviar seu pedido.</p>
+
+            <form id="formulario">
+                <label for="nome">Nome</label>
+                <input
+                    placeholder="Digite seu nome:"
+                    type="text"
+                    name="nome"
+                    id="nome"
+                    required
+                >
+
+                <label for="email">E-mail</label>
+                <input
+                    placeholder="Digite seu e-mail:"
+                    type="email"
+                    name="email"
+                    id="email"
+                    required
+                >
+
+                <label for="pedido">Seu pedido</label>
+                <textarea
+                    placeholder="Conte o que deseja encomendar:"
+                    name="pedido"
+                    id="pedido"
+                    required
+                ></textarea>
+
+                <button type="submit" id="btn">
+                    Enviar encomenda
+                </button>
+            </form>
+
+            <p id="exibirMensagem" aria-live="polite"></p>
+        </section>
+    </main>
+
+    <footer>
+        <p>Doces da Vovó</p>
+        <span>Feito com carinho para adoçar seus momentos ❤️</span>
+    </footer>
+
     <script src="../js/script.js"></script>
 </body>
-
 </html>

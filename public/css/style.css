@@ -116,6 +116,73 @@ button:focus-visible {
     outline-offset: 2px;
 }
 
+
+main {
+    width: 100%;
+    padding: 0 16px 40px;
+}
+
+.apresentacao {
+    max-width: 650px;
+    margin: 20px auto 40px;
+    text-align: center;
+}
+
+.apresentacao h2,
+.pedido-section h2 {
+    margin-bottom: 10px;
+    color: #704632;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 28px;
+}
+
+.apresentacao p,
+.pedido-section > p {
+    color: #805c4b;
+}
+
+.pedido-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.pedido-section form {
+    margin-top: 16px;
+    text-align: left;
+}
+
+.pedido-section > p {
+    max-width: 450px;
+}
+
+footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    margin-top: auto;
+    padding: 24px 16px;
+    background-color: #f3e1d5;
+    border-top: 2px solid #a86f4c;
+    text-align: center;
+}
+
+footer p {
+    color: #704632;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+footer span {
+    margin-top: 5px;
+    color: #805c4b;
+    font-size: 14px;
+}
+
+
 hr {
     width: 100%;
     max-width: 450px;
@@ -299,6 +366,54 @@ li button {
     border-left-color: #d32f2f;
     background-color: #fdecea;
     color: #a00000;
+}
+
+
+/* Popup de mensagem dos pedidos */
+#exibirMensagem {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    z-index: 1000;
+    width: calc(100% - 32px);
+    max-width: 420px;
+    min-height: 0;
+    margin: 0;
+    padding: 14px 18px;
+    border-left: 8px solid #2e7d32;
+    border-radius: 8px;
+    background-color: #fff;
+    color: #50372f;
+    font-weight: bold;
+    text-align: left;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    transform: translateX(-50%);
+    animation: popup-entrada 0.35s ease;
+}
+
+#exibirMensagem:empty {
+    display: none;
+}
+
+#exibirMensagem[data-tipo="SUCCESS"],
+#exibirMensagem[data-tipo="SUCESSO"] {
+    border-left-color: #2e7d32;
+    background-color: #e8f5e9;
+    color: #1b5e20;
+}
+
+#exibirMensagem[data-tipo="ERROR"] {
+    border-left-color: #d32f2f;
+    background-color: #fdecea;
+    color: #a00000;
+}
+
+
+@media (max-width: 480px) {
+    .apresentacao h2,
+    .pedido-section h2 {
+        font-size: 24px;
+    }
 }
 
 @keyframes popup-entrada {

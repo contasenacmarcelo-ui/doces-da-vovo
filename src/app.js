@@ -53,9 +53,5 @@ app.get("/", (req,res)=>{
     res.sendFile(path.join(process.cwd(), "public","pages", "home.html"))
 })
 
-app.use((req, res) => {
-    res.status(404).sendFile(path.join(process.cwd(), "public","pages", "404.html"))
-})
-
 app.use("/pedidos", router)
 export default app;
