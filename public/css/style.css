@@ -130,10 +130,25 @@ li button:first-of-type {
 }
 .Apagar{
     background-color: red;
+    color: white;
 }
+
+.Apagar:hover{
+    transition: ease 0.5s;
+    background-color: white;
+    color: red;
+}
+
 .editar{
-    background-color: rgb(255, 234, 0);
+    background-color: rgb(234, 217, 25);
 }
+
+.editar:hover{
+    transition: ease 0.5s;
+    background-color: white;
+    color: rgb(234, 217, 25);
+}
+
 .admin-page {
     width: 100%;
     max-width: 1000px;
