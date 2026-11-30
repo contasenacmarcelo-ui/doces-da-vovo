@@ -142,5 +142,5 @@ function mostrarMensagem(text, type) {
      timerMensagem = setTimeout(() => {
         adminMessage.textContent = ''
         adminMessage.removeAttribute('data-tipo')
-    }, 6000)
+    }, 4000)
 }
