@@ -45,8 +45,12 @@ app.get("/pages/admin.html", (req, res, next) => {
 
 app.use(express.static(path.join(process.cwd(), "public")))
 
-app.get("/", (req,res)=>{
+app.get("/pedir", (req,res)=>{
     res.sendFile(path.join(process.cwd(), "public","pages", "index.html"))
+})
+
+app.get("/", (req,res)=>{
+    res.sendFile(path.join(process.cwd(), "public","pages", "home.html"))
 })
 
 app.use("/pedidos", router)
