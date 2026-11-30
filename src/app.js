@@ -16,8 +16,8 @@ app.use(express.json())
 
 app.post("/admin/login", (req, res) => {
     const { usuario, senha } = req.body || {}
-    const adminUsuario = process.env.ADMIN_USER || "admin"
-    const adminSenha = process.env.ADMIN_PASSWORD || "1234"
+    const adminUsuario = process.env.ADMIN_USER || "0"
+    const adminSenha = process.env.ADMIN_PASSWORD || "0"
 
     if (usuario !== adminUsuario || senha !== adminSenha) {
         return res.status(401).json({ mensagem: "Usuário ou senha inválidos." })

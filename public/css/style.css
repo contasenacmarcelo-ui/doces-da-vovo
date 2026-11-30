@@ -9,7 +9,6 @@ body {
     flex-direction: column;
     align-items: center;
     min-height: 100vh;
-    padding: 24px 16px;
     background-color: #fff8ef;
     color: #50372f;
     font-family: Arial, sans-serif;
@@ -21,8 +20,8 @@ body {
     justify-content: center;
     gap: 24px;
     width: 100%;
-    max-width: 800px;
-    margin-bottom: 24px;
+    max-width: 100%;
+    margin-bottom: 24px;    
     padding: 16px;
     background-color: #f3e1d5;
 }
