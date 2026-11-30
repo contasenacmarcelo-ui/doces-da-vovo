@@ -45,7 +45,7 @@ app.get("/pages/admin.html", (req, res, next) => {
 
 app.use(express.static(path.join(process.cwd(), "public")))
 
-app.get("/pedir", (req,res)=>{
+app.get("/encomendar", (req,res)=>{
     res.sendFile(path.join(process.cwd(), "public","pages", "index.html"))
 })
 
