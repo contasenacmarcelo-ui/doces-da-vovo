@@ -8,7 +8,6 @@ let editingId = null
 let timerMensagem = null
 
 document.addEventListener("DOMContentLoaded", carregarPedidos)
-document.getElementById("refreshOrders").addEventListener("click", carregarPedidos)
 document.getElementById("cancelEdit").addEventListener("click", cancelarEdicao)
 document.getElementById("logout").addEventListener("click", sair)
 
@@ -72,10 +71,12 @@ function adicionarPedido(order) {
     const editButton = document.createElement("button")
     editButton.type = "button"
     editButton.textContent = "Editar"
+    editButton.className = "editar"
     editButton.addEventListener("click", () => iniciarEdicao(order))
     const deleteButton = document.createElement("button")
     deleteButton.type = "button"
     deleteButton.textContent = "Apagar"
+    deleteButton.className = "Apagar"
     deleteButton.addEventListener("click", () => apagarPedido(order.id))
     actions.append(editButton, deleteButton)
     row.appendChild(actions)

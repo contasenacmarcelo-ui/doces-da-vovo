@@ -128,7 +128,12 @@ li button {
 li button:first-of-type {
     background-color: red;
 }
-
+.Apagar{
+    background-color: red;
+}
+.editar{
+    background-color: rgb(255, 234, 0);
+}
 .admin-page {
     width: 100%;
     max-width: 1000px;
