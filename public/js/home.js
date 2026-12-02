@@ -32,7 +32,7 @@ const produtos = {
         descricao: "Tortas preparadas para deixar encontros e comemorações ainda mais especiais.",
         composicao: "Massa e recheio variam conforme o sabor escolhido. Consulte as opções disponíveis ao encomendar.",
         preparo: "Cada torta é montada sob encomenda, com massa e recheio preparados de acordo com o sabor escolhido.",
-        imagem: null,
+        imagem: "../assets/torta.webp",
         alt: ""
     }
 }
