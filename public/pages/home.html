@@ -35,7 +35,7 @@
             <p class="doces-sub">Feitos na hora, com muito amor</p>
 
             <div class="doces-grid">
-                <article class="doce">
+                <button class="doce" type="button" data-produto="brigadeiro" aria-haspopup="dialog">
                     <div class="doce-foto">
                         <img src="../assets/brigadeiro.png" alt="Brigadeiro gourmet" loading="lazy">
                     </div>
@@ -43,9 +43,9 @@
                         <h3>Brigadeiro</h3>
                         <span class="doce-preco">A partir de R$ 6,50</span>
                     </div>
-                </article>
+                </button>
 
-                <article class="doce">
+                <button class="doce" type="button" data-produto="bolo-caseiro" aria-haspopup="dialog">
                     <div class="doce-foto">
                         <img src="../assets/bolo-caseiro.png" alt="Bolo caseiro" loading="lazy">
                     </div>
@@ -53,9 +53,9 @@
                         <h3>Bolo caseiro</h3>
                         <span class="doce-preco">A partir de R$ 35,00</span>
                     </div>
-                </article>
+                </button>
 
-                <article class="doce">
+                <button class="doce" type="button" data-produto="pudim" aria-haspopup="dialog">
                     <div class="doce-foto">
                         <img src="../assets/pudim.png" alt="Pudim de leite" loading="lazy">
                     </div>
@@ -63,19 +63,48 @@
                         <h3>Pudim</h3>
                         <span class="doce-preco">A partir de R$ 18,00</span>
                     </div>
-                </article>
-                <article class="doce">
-                    <div class="doce-foto">
-                        <img src="../assets/docinho.jpg" alt="Descrição do doce" loading="lazy">
+                </button>
+                <button class="doce" type="button" data-produto="tortas" aria-haspopup="dialog">
+                    <div class="doce-foto doce-foto--placeholder" aria-hidden="true">
+                        <span>Foto em breve</span>
                     </div>
                     <div class="doce-info">
                         <h3>Tortas Doces</h3>
                         <span class="doce-preco">A partir de R$ 45,00</span>
                     </div>
-                </article>
+                </button>
             </div>
         </section>
     </main>
+
+    <dialog class="produto-modal" id="produto-modal" aria-labelledby="produto-modal-titulo">
+        <div class="produto-modal__layout">
+            <div class="produto-modal__foto" id="produto-modal-foto"></div>
+            <div class="produto-modal__conteudo">
+                <div class="produto-modal__cabecalho">
+                    <div>
+                        <p class="produto-modal__eyebrow">Feito com carinho</p>
+                        <h2 id="produto-modal-titulo"></h2>
+                    </div>
+                    <button class="produto-modal__fechar" type="button" aria-label="Fechar detalhes">×</button>
+                </div>
+                <p class="produto-modal__descricao" id="produto-modal-descricao"></p>
+                <p class="produto-modal__preco" id="produto-modal-preco"></p>
+                <div class="produto-modal__detalhes">
+                    <section>
+                        <h3>Composição</h3>
+                        <p id="produto-modal-composicao"></p>
+                    </section>
+                    <section>
+                        <h3>Como é feito</h3>
+                        <p id="produto-modal-preparo"></p>
+                    </section>
+                </div>
+                <a class="produto-modal__pedido" href="/encomendar">Quero encomendar</a>
+            </div>
+        </div>
+    </dialog>
+
     <footer class="footer">
         <h2 class="footer-titulo">Doces da Vovó</h2>
         <p class="footer-frase">Feito com carinho, do jeitinho da vovó 💛</p>
@@ -88,6 +117,7 @@
 
         <p class="footer-copy">© 2026 Doces da Vovó. Todos os direitos reservados.</p>
     </footer>
+    <script src="../js/home.js"></script>
 </body>
 
 </html>
