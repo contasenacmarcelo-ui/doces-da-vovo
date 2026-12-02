@@ -3,7 +3,14 @@ const adminMessage = document.getElementById("adminMessage")
 const editForm = document.getElementById("editForm")
 const editNome = document.getElementById("editNome")
 const editEmail = document.getElementById("editEmail")
-const editPedido = document.getElementById("editPedido")
+const editProduto = document.getElementById("editProduto")
+const editObservacoes = document.getElementById("editObservacoes")
+const nomesProdutos = {
+    brigadeiro: "Brigadeiro",
+    "bolo-caseiro": "Bolo caseiro",
+    pudim: "Pudim",
+    tortas: "Tortas doces",
+}
 let editingId = null
 let timerMensagem = null
 
@@ -22,7 +29,8 @@ editForm.addEventListener("submit", async (event) => {
             body: JSON.stringify({
                 nome: editNome.value.trim(),
                 email: editEmail.value.trim(),
-                pedido: editPedido.value.trim(),
+                produto: editProduto.value,
+                observacoes: editObservacoes.value.trim(),
             }),
         })
         const result = await response.json()
@@ -60,7 +68,9 @@ async function carregarPedidos() {
 
 function adicionarPedido(order) {
     const row = document.createElement("tr")
-    ;[order.nome, order.email, order.pedido].forEach((value) => {
+    const produto = nomesProdutos[order.produto] || "Pedido antigo"
+    const observacoes = order.produto ? (order.observacoes || "—") : (order.pedido || "—")
+    ;[order.nome, order.email, produto, observacoes].forEach((value) => {
         const cell = document.createElement("td")
         cell.textContent = value
         row.appendChild(cell)
@@ -87,7 +97,8 @@ function iniciarEdicao(order) {
     editingId = order.id
     editNome.value = order.nome
     editEmail.value = order.email
-    editPedido.value = order.pedido
+    editProduto.value = order.produto || ""
+    editObservacoes.value = order.produto ? (order.observacoes || "") : (order.pedido || "")
     editForm.hidden = false
     editForm.scrollIntoView({ behavior: "smooth", block: "start" })
 }

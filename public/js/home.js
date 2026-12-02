@@ -47,6 +47,7 @@ if (modal) {
     const preparo = document.getElementById("produto-modal-preparo")
     const foto = document.getElementById("produto-modal-foto")
     const fechar = modal.querySelector(".produto-modal__fechar")
+    const linkEncomenda = document.getElementById("produto-modal-encomenda")
 
     document.querySelectorAll(".doce[data-produto]").forEach((card) => {
         card.addEventListener("click", () => {
@@ -58,6 +59,8 @@ if (modal) {
             }
 
             titulo.textContent = produto.nome
+            const parametros = new URLSearchParams({ produto: card.dataset.produto })
+            linkEncomenda.href = `/encomendar?${parametros.toString()}`
             descricao.textContent = produto.descricao
             preco.textContent = produto.preco
             composicao.textContent = produto.composicao

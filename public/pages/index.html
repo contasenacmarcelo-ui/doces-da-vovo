@@ -35,7 +35,7 @@
 
         <section class="pedido-section">
             <h2>Faça sua encomenda</h2>
-            <p>Preencha os campos abaixo para enviar seu pedido.</p>
+            <p>Escolha o doce e conte se tem algum detalhe para a encomenda.</p>
 
             <form id="formulario">
                 <label for="nome">Nome</label>
@@ -56,12 +56,22 @@
                     required
                 >
 
-                <label for="pedido">Seu pedido</label>
+                <label for="produto">Doce que deseja encomendar</label>
+                <select name="produto" id="produto" required>
+                    <option value="" selected disabled>Selecione um doce</option>
+                    <option value="brigadeiro">Brigadeiro</option>
+                    <option value="bolo-caseiro">Bolo caseiro</option>
+                    <option value="pudim">Pudim</option>
+                    <option value="tortas">Tortas doces</option>
+                    <option value="Outros">Outros</option>
+                </select>
+
+                <label for="observacoes">Observações (opcional)</label>
                 <textarea
-                    placeholder="Conte o que deseja encomendar:"
-                    name="pedido"
-                    id="pedido"
-                    required
+                    placeholder="Quantidade, sabor, tamanho ou outros detalhes:"
+                    name="observacoes"
+                    id="observacoes"
+                    maxlength="500"
                 ></textarea>
 
                 <button type="submit" id="btn">
