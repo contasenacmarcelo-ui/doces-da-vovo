@@ -126,6 +126,196 @@ h2 {
     outline-offset: 3px;
 }
 
+/* =============================================
+                Parte de Doces
+   ============================================= */
+
+.home {
+    max-width: 1000px;
+}
+
+.doces {
+    width: 100%;
+    margin-top: 24px;
+}
+
+.doces h2 {
+    position: relative;
+    display: inline-block;
+    padding-bottom: 12px;
+}
+
+/* tracinho decorativo embaixo do título */
+.doces h2::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 56px;
+    height: 4px;
+    border-radius: 999px;
+    background-color: var(--primary);
+    transform: translateX(-50%);
+}
+
+.doces-sub {
+    margin: 12px 0 28px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    opacity: 0.85;
+}
+
+/* ---------- Grid: 4 colunas ---------- */
+.doces-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+/* ---------- Card ---------- */
+.doce {
+    overflow: hidden;
+    border: 1px solid rgba(168, 111, 76, 0.18);
+    border-radius: 24px;
+    background-color: var(--white);
+    box-shadow: var(--shadow);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.doce:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 28px rgba(80, 55, 47, 0.22);
+}
+
+.doce-foto {
+    overflow: hidden;
+}
+
+.doce-foto img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    transition: transform 0.5s;
+}
+
+/* zoom suave na foto */
+.doce:hover .doce-foto img {
+    transform: scale(1.08);
+}
+
+.doce-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 16px 12px 20px;
+}
+
+.doce h3 {
+    color: var(--title);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.2rem;
+    line-height: 1.2;
+}
+
+.doce-preco {
+    padding: 4px 14px;
+    border-radius: 999px;
+    background-color: var(--header-bg);
+    color: var(--primary-dark);
+    font-size: 0.875rem;
+    font-weight: bold;
+}
+
+/* =============================================
+                    Footer
+   ============================================= */
+.footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    margin-top: auto;
+    padding: 48px 16px 24px;
+    background-color: var(--header-bg);
+    border-top: 4px solid var(--primary);
+    border-radius: 50% 50% 0 0 / 28px 28px 0 0;
+    text-align: center;
+}
+
+.footer-titulo {
+    color: var(--title);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.5rem;
+}
+
+.footer-frase {
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+}
+
+.footer-info {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 24px;
+    list-style: none;
+}
+
+.footer-info li {
+    padding: 6px 16px;
+    border-radius: 999px;
+    background-color: var(--white);
+    box-shadow: var(--shadow);
+    color: var(--primary-dark);
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+.footer-copy {
+    width: 100%;
+    margin-top: 8px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(168, 111, 76, 0.25);
+    font-size: 0.8rem;
+    opacity: 0.8;
+}
+
+@media (max-width: 480px) {
+    .footer-info {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 900px) {
+    .doces-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .doces-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ---------- Sem animação, se o usuário preferir ---------- */
+@media (prefers-reduced-motion: reduce) {
+    .doce,
+    .doce-foto img {
+        transition: none;
+    }
+
+    .doce:hover,
+    .doce:hover .doce-foto img {
+        transform: none;
+    }
+}
+
 /* ---------- Celular ---------- */
 @media (max-width: 480px) {
     #header {
