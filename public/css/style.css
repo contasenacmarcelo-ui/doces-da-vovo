@@ -72,6 +72,7 @@ label {
 }
 
 input,
+select,
 textarea {
     width: 100%;
     padding: 10px;
@@ -82,6 +83,7 @@ textarea {
 }
 
 input:focus,
+select:focus,
 textarea:focus {
     outline: none;
     border-color: #a86f4c;
@@ -286,7 +288,7 @@ li button {
     overflow-wrap: break-word;
 }
 
-/* Colunas: Nome | Email | Pedido | Ações */
+/* Colunas: Nome | Email | Produto | Observações | Ações */
 .admin-table th:nth-child(1),
 .admin-table td:nth-child(1) {
     min-width: 120px;
@@ -297,8 +299,13 @@ li button {
     min-width: 220px;
 }
 
-/* Só o texto do pedido quebra no meio da palavra, para não esmagar as outras colunas */
+/* Mantém produtos e observações legíveis sem esmagar as ações. */
 .admin-table td:nth-child(3) {
+    min-width: 150px;
+    overflow-wrap: anywhere;
+}
+
+.admin-table td:nth-child(4) {
     min-width: 220px;
     overflow-wrap: anywhere;
 }
